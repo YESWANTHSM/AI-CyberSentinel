@@ -62,5 +62,5 @@ Adjust the install and launch commands if your local project uses a different de
 Do not commit virtual environments, backup archives, credentials, API keys, private configuration, or raw Wazuh logs. Include only sanitized sample data.
 
 ## Author
-[Your Name]  
-[College Name]
+Yeswanth S M [B.E CAE(AIML)]
+V.S.B Engineering college 
