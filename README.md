@@ -1,66 +1,37 @@
-# AI CyberSentinel
-## AI-Based Cyber Threat Detection System using Wazuh and Machine Learning
+# AI-CyberSentinel
 
-AI CyberSentinel is an academic project that analyses security events using Wazuh alerts and machine-learning models. It combines event parsing, anomaly detection, suspicious-event classification, risk scoring, and a Streamlit dashboard.
+AI-CyberSentinel is a prototype for machine-learning-based security event analysis with support for exported Wazuh alerts.
 
-## Features
-- Analyse generated security-event datasets.
-- Parse and normalize exported Wazuh alerts.
-- Use Isolation Forest for anomaly detection.
-- Use Random Forest for suspicious-event classification.
-- Calculate risk scores and assign Low, Medium, or High levels.
-- Display results in a Streamlit dashboard.
-- Run automated project tests.
+## Project layout
 
-## Architecture
-1. **Data input:** Synthetic security events and exported Wazuh alert JSON.
-2. **Log analysis:** Parse and normalize event fields.
-3. **Machine learning:** Isolation Forest and Random Forest.
-4. **Risk assessment:** Combine event severity and model output into a risk score.
-5. **Dashboard:** Present event counts, predictions, and risk summaries.
+- `dashboard/` — Streamlit dashboard (`app.py`)
+- `dataset/` — sample data and dataset generation
+- `log_analysis/` — log parsing and Wazuh alert conversion
+- `ml_engine/` — model training, prediction, anomaly detection, and risk scoring
+- `tests/` — automated tests
+- `archive/legacy_versions/` — older backup scripts
+- `demo.py` — demo entry point
+- `requirements.txt` — Python dependencies
 
-## Technologies
-- Python, Wazuh
-- scikit-learn, pandas, NumPy
-- Streamlit, Plotly
-- pytest
-
-## Demonstration results
-The current synthetic dataset contains 200 events (157 normal and 43 suspicious). The exported Wazuh sample contained 81 original alerts, converted into 79 events after processing.
-
-On the current held-out synthetic test split:
-- Isolation Forest accuracy: 0.88
-- Random Forest accuracy: 1.00
-
-These results come from a small synthetic dataset and are not evidence of production or real-world detection performance.
-
-For the exported Wazuh sample, the dashboard reports 79 converted events: 0 Isolation Forest anomalies, 0 Random Forest suspicious classifications, 0 High-risk, 4 Medium-risk, and 75 Low-risk events.
-
-## Limitations
-- Wazuh analysis currently uses an exported alert file; it is not continuous live monitoring.
-- The ML dataset is small and synthetic.
-- Larger, diverse, independently collected datasets are needed for meaningful evaluation before real-world deployment.
-
-## Run locally
-Create and activate a Python virtual environment, install the dependencies, and start the dashboard:
+## Setup
 
 ```bash
+python -m venv .venv
+.venv\\Scripts\\activate
 pip install -r requirements.txt
+python ml_engine/train_model.py
+python ml_engine/train_random_forest.py
 streamlit run dashboard/app.py
 ```
 
-Run the demo and tests:
+Run tests with:
 
 ```bash
-python demo.py
-python -m pytest tests/ -v
+python -m unittest discover -s tests -v
 ```
 
-Adjust the install and launch commands if your local project uses a different dependency file or entry point.
+## Scope and limitations
 
-## Repository safety
-Do not commit virtual environments, backup archives, credentials, API keys, private configuration, or raw Wazuh logs. Include only sanitized sample data.
+The current Wazuh integration processes exported alerts; it does not provide continuous live monitoring. The included dataset is for demonstration, and model results require validation with representative real-world security data.
 
-## Author
-Yeswanth S M [B.E CAE(AIML)]
-V.S.B Engineering college 
+The original uploaded project archive is retained at `AI-CyberSentinel-Upload.zip` for the complete source set.
